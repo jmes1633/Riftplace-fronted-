@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace | Riftplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- //Header Part -->
+
+  <header>
+    <div class="logo-container">
+      <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="marketplace.html" class="active">Marketplace</a></li>
+        <li><a href="project.html">Trade</a></li>
+        <li><a href="#assignment-section">Support</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <div class="contact-lang">
+        <a href="#footer-section" id="contactUsBtn" style="color: #ffffff; text-decoration: none;">Contact Us</a> |
+        <span>EN</span>
+      </div>
+      <a href="#" class="cygames-id-btn">Portfolio</a>
+    </div>
+  </header>
+
+  <!-- Marketplace Banner -->
+  <section class="marketplace-banner">
+    <div class="marketplace-banner-overlay">
+    </div>
+  </section>
+
+  <section id="title-section" class="title-section">
+    <h2>Marketplace</h2>
+    <div class="numbers-subtitle">*Updated As of 2026*</div>
+  </section>
+
+  <main class="container">
+    <!-- Filter & Search Box -->
+    <section class="filter-panel">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Type card name and press Enter" />
+        <button type="button" id="searchBtn" class="btn-search">Find</button>
+      </div>
+
+      <div class="dropdown-row">
+        <!-- Filter 1: Card Type -->
+        <div class="select-wrapper">
+          <select id="typeFilter" class="filter-select" aria-label="Card Type">
+            <option value="all">All Types</option>
+            <option value="LEGEND">LEGEND</option>
+            <option value="UNIT">UNIT</option>
+            <option value="SPELL">SPELL</option>
+            <option value="UNIT GEAR">UNIT GEAR</option>
+            <option value="GEAR">GEAR</option>
+            <option value="BATTLEFIELD">BATTLEFIELD</option>
+            <option value="TOKEN">TOKEN</option>
+            <option value="RUNE">RUNE</option>
+          </select>
+        </div>
+
+        <!-- Filter 2: Legion -->
+        <div class="select-wrapper">
+          <select id="legionFilter" class="filter-select" aria-label="Legion">
+            <option value="all">All Legions</option>
+            <option value="DEMACIA">DEMACIA</option>
+            <option value="FRELJORD">FRELJORD</option>
+            <option value="IONIA">IONIA</option>
+            <option value="NOXUS">NOXUS</option>
+            <option value="PILTOVER & ZAUN">PILTOVER &amp; ZAUN</option>
+            <option value="SHADOW ISLES">SHADOW ISLES</option>
+            <option value="SHURIMA">SHURIMA</option>
+            <option value="BILGEWATER">BILGEWATER</option>
+            <option value="TARGON">TARGON</option>
+            <option value="BANDLE CITY">BANDLE CITY</option>
+          </select>
+        </div>
+
+        <!-- Filter 3: Grade / Rarity -->
+        <div class="select-wrapper">
+          <select id="gradeFilter" class="filter-select" aria-label="Grade">
+            <option value="all">All Grades</option>
+            <option value="common">Common</option>
+            <option value="uncommon">Uncommon</option>
+            <option value="rare">Rare</option>
+            <option value="epic">Epic</option>
+            <option value="legendary">Legendary</option>
+            <option value="altart">Alt Art</option>
+            <option value="showcase">Showcase</option>
+            <option value="signed">Signed</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Summary Bar -->
+    <div class="results-meta">
+      <span id="resultsCount">Total 1,419 cards · Page 1 of 30</span>
+      <span id="filterFeedback" class="filter-toast"></span>
+    </div>
+
+    <!-- Card Grid -->
+    <section class="card-grid">
+      <!-- Card 1 -->
+      <article class="product-card"
+        onclick="openCardPreview('Vayne - Hunter', 'UNIT', 'RARE', '฿60', 'x1', 'DemaciaCardShop')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-rare">RARE</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card1.png" alt="Vayne - Hunter" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Vayne - Hunter</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿60</span>
+            <span class="stock-pill">x1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="product-card"
+        onclick="openCardPreview('Jinx (Korean Promo)', 'UNIT', 'RARE', '฿30', 'x1', 'FreljordVault')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-rare">RARE</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card2.png" alt="Jinx (Korean Promo)" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Jinx (Korean Promo)</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿30</span>
+            <span class="stock-pill">x1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="product-card"
+        onclick="openCardPreview('Immortal Phoenix', 'UNIT', 'EPIC', '฿360', 'x1', 'jmes_tcg')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-epic">EPIC</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card3.png" alt="Immortal Phoenix" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Immortal Phoenix</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿360</span>
+            <span class="stock-pill">x1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="product-card"
+        onclick="openCardPreview('Jinx - Demolitionist', 'SPELL', 'COMMON', '฿20', 'x2', 'RiftTrader99')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-common">COMMON</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card4.png" alt="Jinx - Demolitionist" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Jinx - Demolitionist</h3>
+          <p class="card-type">SPELL</p>
+          <div class="card-footer">
+            <span class="card-price">฿20</span>
+            <span class="stock-pill">x2</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="product-card"
+        onclick="openCardPreview('Vi - Destructive', 'UNIT', 'COMMON', '฿15', 'x4', 'DemaciaCardShop')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-common">COMMON</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card5.png" alt="Vi - Destructive" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Vi - Destructive</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿15</span>
+            <span class="stock-pill">x4</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="product-card"
+        onclick="openCardPreview('Raging Firebrand', 'UNIT', 'RARE', '฿45', 'x2', 'FreljordVault')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-rare">RARE</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card6.png" alt="Raging Firebrand" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Raging Firebrand</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿45</span>
+            <span class="stock-pill">x2</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="product-card"
+        onclick="openCardPreview('Volibear - Furious', 'UNIT', 'RARE', '฿85', 'x1', 'TargonCollectibles')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-rare">RARE</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card7.png" alt="Volibear - Furious" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Volibear - Furious</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿85</span>
+            <span class="stock-pill">x1</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="product-card"
+        onclick="openCardPreview('Kai Sa - Survivor', 'UNIT', 'COMMON', '฿25', 'x3', 'IoniaDeckStore')">
+        <div class="card-art-frame">
+          <span class="rarity-badge badge-common">COMMON</span>
+          <div class="card-art-placeholder">
+            <img src="pic/cards/card8.png" alt="Kai'Sa - Survivor" class="card-img">
+          </div>
+        </div>
+        <div class="card-details">
+          <h3 class="card-title">Kai'Sa - Survivor</h3>
+          <p class="card-type">UNIT</p>
+          <div class="card-footer">
+            <span class="card-price">฿25</span>
+            <span class="stock-pill">x3</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pagination UI -->
+    <nav class="pagination" aria-label="Page navigation">
+      <button type="button" class="page-btn active">1</button>
+      <button type="button" class="page-btn">2</button>
+      <button type="button" class="page-btn">3</button>
+      <span class="page-dots">...</span>
+      <button type="button" class="page-btn">30</button>
+      <button type="button" class="page-btn">Next &gt;</button>
+    </nav>
+  </main>
+
+  <!-- Interactive Card Quick-View Modal -->
+  <div id="cardModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalBadge" class="rarity-badge badge-rare">RARE</span>
+          <h2 id="modalTitle">Card Name</h2>
+          <p id="modalType" class="card-type">UNIT</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModalDirect()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-row">
+          <span>Seller</span>
+          <strong id="modalSeller">Verified Seller</strong>
+        </div>
+        <div class="modal-info-row">
+          <span>Availability</span>
+          <strong id="modalStock">x1</strong>
+        </div>
+        <div class="modal-price-bar">
+          <span id="modalPrice" class="card-price">฿60</span>
+          <button type="button" class="btn-buy" onclick="closeModalDirect()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- //Footer Part -->
+
+  <footer id="footer-section">
+
+    <div class="footer-top">
+      <div class="logo-container">
+        <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+      </div>
+      <div class="footer-socials">
+        <span>Follow @Riftplace_TCG</span>
+        <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+        <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png"
+            class="contact-img"></a>
+        <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png"
+            class="contact-img"></a>
+        <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png" class="contact-img"></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <div class="footer-links">
+        <a href="#">Contact Us</a>
+        <span>|</span>
+        <a href="#">About This Site</a>
+        <span>|</span>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+    </div>
+
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const selects = document.querySelectorAll('.filter-select');
+    const feedback = document.getElementById('filterFeedback');
+    const pageBtns = document.querySelectorAll('.page-btn');
+
+    function showFilterState() {
+      const q = searchInput.value.trim();
+      const type = document.getElementById('typeFilter').options[document.getElementById('typeFilter').selectedIndex].text;
+      const legion = document.getElementById('legionFilter').options[document.getElementById('legionFilter').selectedIndex].text;
+      const grade = document.getElementById('gradeFilter').options[document.getElementById('gradeFilter').selectedIndex].text;
+
+      const activeFilters = [];
+      if (q) activeFilters.push(`"${q}"`);
+      if (type !== 'All Types') activeFilters.push(type);
+      if (legion !== 'All Legions') activeFilters.push(legion);
+      if (grade !== 'All Grades') activeFilters.push(grade);
+
+      feedback.textContent = activeFilters.length
+        ? `Filter selected: ${activeFilters.join(' · ')}`
+        : '';
+    }
+
+    searchBtn.addEventListener('click', showFilterState);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') showFilterState();
+    });
+    selects.forEach((sel) => sel.addEventListener('change', showFilterState));
+
+    pageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pageBtns.forEach((b) => b.classList.remove('active'));
+        if (!btn.textContent.includes('Next')) btn.classList.add('active');
+      });
+    });
+
+    function openCardPreview(title, type, rarity, price, stock, seller = 'Verified Seller') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalType').textContent = type;
+      document.getElementById('modalPrice').textContent = price;
+      document.getElementById('modalStock').textContent = stock;
+      document.getElementById('modalSeller').textContent = seller;
+
+      const badge = document.getElementById('modalBadge');
+      badge.textContent = rarity;
+      badge.className = 'rarity-badge badge-' + rarity.toLowerCase();
+
+      document.getElementById('cardModal').classList.add('open');
+    }
+
+    function closeModalDirect() {
+      document.getElementById('cardModal').classList.remove('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'cardModal') closeModalDirect();
+    }
+  </script>
+</body>
+
+</html>
