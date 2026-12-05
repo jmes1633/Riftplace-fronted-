@@ -175,25 +175,39 @@ nav ul li a.active {
 
 /* Marketplace Top Banner */
 
+
+.trade-banner {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: #1e293b url('pic/banner4.png') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.tradee-banner-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 60%);
+}
+
 .marketplace-banner {
     position: relative;
     width: 100%;
     height: 230px;
-    background-color: #1e293b;
+    background: #1e293b url('pic/banner2.png') no-repeat center center/cover;
     overflow: hidden;
 }
 
-.marketplace-banner-img {
+.marketplace-banner-overlay {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-.marketplace-banner-overlay {
-    position: absolute;
-    inset: 0;
     display: flex;
     align-items: center;
     padding: 0 8%;
@@ -389,15 +403,13 @@ nav ul li a.active {
     font-weight: bold;
 }
 
-
-
 /* Skills and Interest Part */
 
 .title-section {
-    padding: 25px 6%;
+    padding: 35px 6%;
     background-color: #ffffff;
     width: 100%;
-    height: 100px;
+    height: 160px;
     text-align: center;
 }
 
@@ -706,7 +718,7 @@ footer {
     line-height: 1.5;
 }
 
-/* Marketplace Part */
+/* Marketplace & Trade Part */
 
 .container {
     max-width: 1200px;
@@ -714,11 +726,57 @@ footer {
     padding: 0 20px;
 }
 
-.filter-panel {
-    background-color: #f8fafc;
+.add-card-banner-wrap {
+    margin-bottom: 18px;
+}
+
+.add-card-box {
+    width: 100%;
+    min-height: 140px;
+    background-color: #f1f5f9;
     border: 1px solid #e2e8f0;
     border-radius: 6px;
-    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #475569;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.add-card-box:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.add-card-plus {
+    width: 34px;
+    height: 34px;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.add-card-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.filter-panel {
+    background-color: #ffffff;
+    border: 0px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 25px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -733,7 +791,7 @@ footer {
     flex: 1;
     height: 44px;
     padding: 0 16px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e5e2f0;
     border-radius: 10px;
     background: #ffffff;
     font-size: 0.95rem;
@@ -754,7 +812,7 @@ footer {
 .btn-search {
     height: 44px;
     padding: 0 28px;
-    background-color: #64748b;
+    background-color: #000000;
     color: #ffffff;
     border: none;
     border-radius: 6px;
@@ -765,8 +823,7 @@ footer {
 }
 
 .btn-search:hover {
-    background-color: #000000;
-    color: #ffffff;
+    color: #38bdf8;
 }
 
 .btn-search:active {
@@ -810,7 +867,6 @@ footer {
     border-color: #ffffff;
     box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
-
 
 .results-meta {
     display: flex;
@@ -886,7 +942,6 @@ footer {
 .card-art-placeholder {
     aspect-ratio: 3 / 4.15;
     border-radius: 10px;
-    /* border: 3px solid #1e293b; */
     background-color: #e2e8f0;
     position: relative;
     overflow: hidden;
@@ -942,6 +997,29 @@ footer {
     border-radius: 999px;
 }
 
+/* Trade Post Status Pills */
+.status-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.status-approve {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+.status-waiting {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-denied {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
 .pagination {
     display: flex;
     justify-content: center;
@@ -979,7 +1057,7 @@ footer {
     padding: 0 4px;
 }
 
-/* Modal Preview */
+/* Modal Preview & Add Card Form */
 
 .modal-backdrop {
     position: fixed;
@@ -1000,7 +1078,7 @@ footer {
     background: #ffffff;
     border-radius: 14px;
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     padding: 24px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
@@ -1033,7 +1111,81 @@ footer {
     padding-top: 16px;
     display: flex;
     flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.form-input {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background: #ffffff;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #0f172a;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
+}
+
+.file-input-hidden {
+    display: none;
+}
+
+.upload-preview-box {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    min-height: 130px;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: #64748b;
+    overflow: hidden;
+}
+
+.upload-preview-box:hover {
+    border-color: #0f172a;
+    color: #0f172a;
+}
+
+.upload-preview-img {
+    max-height: 160px;
+    width: auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.modal-note {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.modal-note strong {
+    color: #b45309;
 }
 
 .modal-info-row {
@@ -1048,7 +1200,7 @@ footer {
 }
 
 .modal-price-bar {
-    margin-top: 12px;
+    margin-top: 8px;
     padding-top: 14px;
     border-top: 1px solid #e2e8f0;
     display: flex;
@@ -1144,35 +1296,75 @@ footer {
     .card-grid {
         grid-template-columns: 1fr;
     }
+
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
 }
 
-.marketplace-banner {
-    position: relative;
+/* Fix side gap on .wrapper without altering viewport breakpoints */
+.wrapper {
     width: 100%;
-    height: 230px;
-    /* เปลี่ยน path รูปตรงนี้ให้ตรงกับไฟล์จริง เช่น pic/banner_marketplace.png หรือ pic/banner_.png */
-    background: #1e293b url('pic/marketplace.png') no-repeat center center/cover;
-    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
-.marketplace-banner-overlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    padding: 0 8%;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 60%);
+/* Filter & Dropdown refinements */
+.filter-select {
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.marketplace-banner-badge {
-    background-color: #000000;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    padding: 6px 14px;
-    border-radius: 3px;
-    text-transform: uppercase;
+.filter-select:focus {
+    outline: none;
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Modal box & form inputs for Trade Add Card */
+.modal-box {
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-body {
+    gap: 14px;
+}
+
+.form-input {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:hover {
+    border-color: #94a3b8;
+}
+
+.form-input:focus {
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+/* 3-column row for Type, Legion, Rarity / Grade */
+.form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.page-btn,
+.btn-buy {
+    font-family: inherit;
+}
+
+@media (max-width: 640px) {
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
 }
