@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Approve | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+
+     <header>
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="trade.html">Trade</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <a href="chat.html" class="header-icon-btn" aria-label="Chat" title="Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 3C6.48 3 2 7.03 2 12c0 2.13.82 4.09 2.2 5.63L3 22l4.76-1.43C9.07 20.85 10.51 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9zm-4 7.5h8v1.8H8v-1.8zm0 3.4h5.5v1.8H8v-1.8z" />
+                    </svg>
+                </a>
+
+                <a href="cart.html" class="header-icon-btn" aria-label="Cart" title="Cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                        <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                        <path d="M2.5 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.47 1.2h8.86a1.5 1.5 0 0 0 1.46-1.16L20.5 7.5H6">
+                        </path>
+                    </svg>
+                </a>
+
+                <a href="profile.html" class="cygames-id-btn">Profile</a>
+            </div>
+        </header>
+
+    <section id="title-section" class="title-section">
+        <img src="pic/Logos/accept.png" alt="Post Approve Icon" class="num-img-placeholder">
+        <h2>Post Approve</h2>
+        <div class="numbers-subtitle">REVIEW &amp; APPROVE SUBMITTED CARDS.</div>
+    </section>
+
+    <main class="container">
+        <div class="profile-page-wrap">
+
+            <!-- Post Aprrove List Section -->
+            <section class="profile-section">
+                <h3 class="profile-section-heading" id="postApproveHeading">Post Aprrove (2)</h3>
+
+                <div class="order-history-list" id="postApproveList">
+                    <!-- Item 1 -->
+                    <article class="order-history-card post-approve-item"
+                        onclick="openSubmittedCardDetail({
+                            name: 'Jinx (Korean Promo)',
+                            type: 'UNIT',
+                            legion: 'PILTOVER & ZAUN',
+                            rarity: 'RARE',
+                            price: '฿30',
+                            status: 'Waiting',
+                            seller: 'jmes_tcg',
+                            image: 'pic/cards/card2.png'
+                        })">
+                        <img src="pic/cards/card2.png" alt="Jinx (Korean Promo)" class="order-card-thumb">
+                        <div class="order-card-info">
+                            <h4 class="order-card-title">Jinx (Korean Promo)</h4>
+                            <p class="order-card-subtext">Click for detail</p>
+                        </div>
+                        <div class="post-approve-actions" onclick="event.stopPropagation()">
+                            <button type="button" class="btn-approve-post"
+                                onclick="handleApproveClick(this, 'Jinx (Korean Promo)')">Approve</button>
+                            <button type="button" class="btn-deny-post"
+                                onclick="handleDenyClick(this, 'Jinx (Korean Promo)')">Deny</button>
+                        </div>
+                    </article>
+
+                    <!-- Item 2 -->
+                    <article class="order-history-card post-approve-item"
+                        onclick="openSubmittedCardDetail({
+                            name: 'Vayne - Hunter',
+                            type: 'UNIT',
+                            legion: 'DEMACIA',
+                            rarity: 'RARE',
+                            price: '฿60',
+                            status: 'Waiting',
+                            seller: 'jmes_tcg',
+                            image: 'pic/cards/card1.png'
+                        })">
+                        <img src="pic/cards/card1.png" alt="Vayne - Hunter" class="order-card-thumb">
+                        <div class="order-card-info">
+                            <h4 class="order-card-title">Vayne - Hunter</h4>
+                            <p class="order-card-subtext">Click for detail</p>
+                        </div>
+                        <div class="post-approve-actions" onclick="event.stopPropagation()">
+                            <button type="button" class="btn-approve-post"
+                                onclick="handleApproveClick(this, 'Vayne - Hunter')">Approve</button>
+                            <button type="button" class="btn-deny-post"
+                                onclick="handleDenyClick(this, 'Vayne - Hunter')">Deny</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Popup รายละเอียดการ์ดที่ User กรอกข้อมูลและอัปโหลดรูปไว้แล้ว -->
+    <div id="submittedCardModal" class="modal-backdrop" onclick="closeSubmittedCardModal(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span id="detailRarityBadge" class="rarity-badge badge-rare">RARE</span>
+                    <h2>Card Detail</h2>
+                    <p class="card-type">CART ITEM DETAIL</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeSubmittedCardModalDirect()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <span class="form-label">Card Image</span>
+                    <div class="submitted-image-preview">
+                        <img id="detailCardImage" src="pic/cards/card2.png" alt="Card Preview"
+                            class="submitted-preview-img">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailCardName" class="form-label">Card Name</label>
+                    <input type="text" id="detailCardName" class="form-input submitted-readonly-input" readonly>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="detailCardType" class="form-label">Type</label>
+                        <input type="text" id="detailCardType" class="form-input submitted-readonly-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailCardLegion" class="form-label">Legion</label>
+                        <input type="text" id="detailCardLegion" class="form-input submitted-readonly-input" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailCardRarity" class="form-label">Rarity / Grade</label>
+                    <input type="text" id="detailCardRarity" class="form-input submitted-readonly-input" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="detailCardPrice" class="form-label">Price (฿)</label>
+                    <input type="text" id="detailCardPrice" class="form-input submitted-readonly-input" readonly>
+                </div>
+
+                <div class="modal-info-row">
+                    <span>Seller</span>
+                    <strong id="detailCardSeller">FreljordVault</strong>
+                </div>
+
+                <div class="modal-price-bar">
+                    <span class="modal-note">Availability: <strong id="detailCardStatus">In Stock</strong></span>
+                    <button type="button" class="btn-buy" onclick="closeSubmittedCardModalDirect()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup แจ้งเตือนเมื่อกด Approve -->
+    <div id="approveSuccessModal" class="modal-backdrop" onclick="closeApproveModal(event)">
+        <div class="support-popup-box">
+            <button type="button" class="support-popup-close" onclick="closeApproveModalDirect()"
+                aria-label="Close">&times;</button>
+            <img src="pic/Logos/card.png" alt="Approved Icon" class="support-popup-icon">
+            <h2 class="support-popup-title">POSTED</h2>
+            <p class="support-popup-subtitle" id="approvePopupSubtitle">CARD POST HAS BEEN APPROVED.</p>
+            <button type="button" class="btn-support-popup-ok" onclick="closeApproveModalDirect()">OK</button>
+        </div>
+    </div>
+
+    <!-- //Footer Part -->
+
+    <footer id="footer-section">
+
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png"
+                        class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png"
+                        class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png"
+                        class="contact-img"></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="#">Contact Us</a>
+                <span>|</span>
+                <a href="#">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+
+    </footer>
+
+    <script>
+        function openSubmittedCardDetail(cardData) {
+            const rarity = cardData.rarity || 'RARE';
+            const badge = document.getElementById('detailRarityBadge');
+            const badgeClass = ['rare', 'epic', 'common'].includes(rarity.toLowerCase())
+                ? `badge-${rarity.toLowerCase()}`
+                : 'badge-rare';
+
+            badge.textContent = rarity;
+            badge.className = 'rarity-badge ' + badgeClass;
+
+            document.getElementById('detailCardImage').src = cardData.image || 'pic/cards/card1.png';
+            document.getElementById('detailCardImage').alt = cardData.name || 'Card Image';
+            document.getElementById('detailCardName').value = cardData.name || '';
+            document.getElementById('detailCardType').value = cardData.type || '';
+            document.getElementById('detailCardLegion').value = cardData.legion || '';
+            document.getElementById('detailCardRarity').value = rarity;
+            document.getElementById('detailCardPrice').value = cardData.price || '';
+            document.getElementById('detailCardSeller').textContent = cardData.seller || 'jmes_tcg';
+            document.getElementById('detailCardStatus').textContent = cardData.status || 'Waiting';
+
+            document.getElementById('submittedCardModal').classList.add('open');
+        }
+
+        function closeSubmittedCardModalDirect() {
+            const modal = document.getElementById('submittedCardModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function closeSubmittedCardModal(e) {
+            if (e && e.target && e.target.id === 'submittedCardModal') {
+                closeSubmittedCardModalDirect();
+            }
+        }
+
+        function handleApproveClick(btnEl, cardName) {
+            const subtitle = document.getElementById('approvePopupSubtitle');
+            if (subtitle && cardName) {
+                subtitle.textContent = `"${cardName}" HAS BEEN APPROVED.`;
+            }
+            document.getElementById('approveSuccessModal').classList.add('open');
+        }
+
+        function handleDenyClick(btnEl, cardName) {
+            // เว้นไว้ให้ฝั่ง Backend จัดการต่อ ไม่มี Popup เด้ง
+        }
+
+        function closeApproveModalDirect() {
+            const modal = document.getElementById('approveSuccessModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function closeApproveModal(e) {
+            if (e && e.target && e.target.id === 'approveSuccessModal') {
+                closeApproveModalDirect();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+
+     <header>
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="trade.html">Trade</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <a href="chat.html" class="header-icon-btn" aria-label="Chat" title="Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 3C6.48 3 2 7.03 2 12c0 2.13.82 4.09 2.2 5.63L3 22l4.76-1.43C9.07 20.85 10.51 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9zm-4 7.5h8v1.8H8v-1.8zm0 3.4h5.5v1.8H8v-1.8z" />
+                    </svg>
+                </a>
+
+                <a href="cart.html" class="header-icon-btn" aria-label="Cart" title="Cart">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                        <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none"></circle>
+                        <path d="M2.5 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.47 1.2h8.86a1.5 1.5 0 0 0 1.46-1.16L20.5 7.5H6">
+                        </path>
+                    </svg>
+                </a>
+
+                <a href="profile.html" class="cygames-id-btn">Profile</a>
+            </div>
+        </header>
+
+    <main class="container">
+        <div class="chat-workspace">
+
+            <!-- Left Sidebar: Chat List -->
+            <aside class="chat-sidebar">
+                <div class="chat-sidebar-header">
+                    <h3 class="chat-sidebar-title">Chats</h3>
+                </div>
+
+                <div class="chat-search-wrap">
+                    <input type="text" id="chatSearchInput" class="chat-search-input" placeholder="Search chat" />
+                </div>
+
+                <div class="chat-thread-list" id="chatThreadList">
+                    <button type="button" class="chat-thread-item"
+                        onclick="selectChatThread(this, 'jmes_TCG', 'Active 2h ago', 'pic/chat/chat1.jpg')">
+                        <img src="pic/chat/chat1.jpg" alt="jmes_TCG" class="chat-avatar">
+                        <div class="chat-thread-meta">
+                            <div class="chat-thread-name">jmes_TCG</div>
+                            <div class="chat-thread-preview">You: Is Vayne - Hunter still available? · 2h</div>
+                        </div>
+                    </button>
+
+                    <button type="button" class="chat-thread-item active"
+                        onclick="selectChatThread(this, 'FreljordVault', 'Active 14h ago', 'pic/chat/chat2.jpg')">
+                        <img src="pic/chat/chat2.jpg" alt="FreljordVault" class="chat-avatar">
+                        <div class="chat-thread-meta">
+                            <div class="chat-thread-name">FreljordVault</div>
+                            <div class="chat-thread-preview">Sent a card photo · 14h</div>
+                        </div>
+                    </button>
+
+                    <button type="button" class="chat-thread-item"
+                        onclick="selectChatThread(this, 'RiftTrader99', 'Active 1d ago', 'pic/chat/chat3.jpg')">
+                        <img src="pic/chat/chat3.jpg" alt="RiftTrader99" class="chat-avatar">
+                        <div class="chat-thread-meta">
+                            <div class="chat-thread-name">RiftTrader99</div>
+                            <div class="chat-thread-preview">You sent an image · 1d</div>
+                        </div>
+                    </button>
+
+                    <button type="button" class="chat-thread-item"
+                        onclick="selectChatThread(this, 'TargonCollectibles', 'Active 2d ago', 'pic/chat/chat4.jpg')">
+                        <img src="pic/chat/chat4.jpg" alt="TargonCollectibles" class="chat-avatar">
+                        <div class="chat-thread-meta">
+                            <div class="chat-thread-name">TargonCollectibles</div>
+                            <div class="chat-thread-preview">Volibear - Furious condition is NM · 2d</div>
+                        </div>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Right Panel: Active Conversation -->
+            <section class="chat-main-panel">
+                <div class="chat-main-header">
+                    <div class="chat-active-user">
+                        <img id="activeChatAvatar" src="pic/cards/card2.png" alt="FreljordVault" class="chat-avatar">
+                        <div>
+                            <div id="activeChatName" class="chat-active-name">FreljordVault</div>
+                            <div id="activeChatStatus" class="chat-active-status">Active 14h ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-messages-area" id="chatMessagesArea">
+                    <!-- Incoming group -->
+                    <div class="chat-message-group incoming">
+                        <img src="pic/cards/card2.png" alt="FreljordVault" class="chat-msg-avatar">
+                        <div class="chat-bubbles-stack">
+                            <div class="chat-bubble">Jinx (Korean Promo) is still available.</div>
+                            <div class="chat-bubble">Near mint condition, sleeved right after pull.</div>
+                        </div>
+                    </div>
+
+                    <!-- Outgoing group -->
+                    <div class="chat-message-group outgoing">
+                        <div class="chat-bubbles-stack">
+                            <div class="chat-bubble">Can you ship it with protective top loader?</div>
+                            <div class="chat-bubble">฿30 total or plus shipping?</div>
+                        </div>
+                    </div>
+
+                    <!-- Incoming group -->
+                    <div class="chat-message-group incoming">
+                        <img src="pic/cards/card2.png" alt="FreljordVault" class="chat-msg-avatar">
+                        <div class="chat-bubbles-stack">
+                            <div class="chat-bubble">Yes, comes with sleeve and top loader.</div>
+                            <div class="chat-bubble">Let me know once you add it to cart.</div>
+                        </div>
+                    </div>
+
+                    <!-- Outgoing group -->
+                    <div class="chat-message-group outgoing">
+                        <div class="chat-bubbles-stack">
+                            <div class="chat-bubble">Sounds good, heading to checkout now.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="chat-composer" id="chatComposerForm" onsubmit="handleSendMessage(event)">
+                    <div class="chat-input-box">
+                        <input type="text" id="chatMessageInput" class="chat-text-input" placeholder="Type a message..."
+                            autocomplete="off" />
+                    </div>
+                    <button type="submit" class="chat-send-btn">Send</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- //Footer Part -->
+
+    <footer id="footer-section">
+
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png"
+                        class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png"
+                        class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png"
+                        class="contact-img"></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="#">Contact Us</a>
+                <span>|</span>
+                <a href="#">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+
+    </footer>
+
+    <script>
+        function selectChatThread(itemEl, name, status, avatarSrc) {
+            document.querySelectorAll('.chat-thread-item').forEach((el) => el.classList.remove('active'));
+            itemEl.classList.add('active');
+
+            document.getElementById('activeChatName').textContent = name;
+            document.getElementById('activeChatStatus').textContent = status;
+            document.getElementById('activeChatAvatar').src = avatarSrc;
+            document.getElementById('activeChatAvatar').alt = name;
+        }
+
+        function handleSendMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatMessageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messagesArea = document.getElementById('chatMessagesArea');
+            const lastGroup = messagesArea.lastElementChild;
+
+            if (lastGroup && lastGroup.classList.contains('outgoing')) {
+                const bubble = document.createElement('div');
+                bubble.className = 'chat-bubble';
+                bubble.textContent = text;
+                lastGroup.querySelector('.chat-bubbles-stack').appendChild(bubble);
+            } else {
+                const group = document.createElement('div');
+                group.className = 'chat-message-group outgoing';
+                group.innerHTML = `<div class="chat-bubbles-stack"><div class="chat-bubble"></div></div>`;
+                group.querySelector('.chat-bubble').textContent = text;
+                messagesArea.appendChild(group);
+            }
+
+            input.value = '';
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        document.getElementById('chatSearchInput').addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            document.querySelectorAll('.chat-thread-item').forEach((item) => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = !q || text.includes(q) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
