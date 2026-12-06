@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+
+    <header>
+        <div class="logo-container">
+            <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="trade.html">Trade</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="contact-lang">
+                <a href="#footer-section" id="contactUsBtn" style="color: #ffffff; text-decoration: none;">Contact
+                    Us</a> |
+                <span>EN</span>
+            </div>
+            <a href="profile.html" class="cygames-id-btn active">Profile</a>
+        </div>
+    </header>
+
+    <!-- Profile Banner (ใช้ Layout เดียวกับ Trade Banner) -->
+    <!-- <section class="profile-banner">
+        <div class="trade-banner-overlay">
+        </div>
+    </section> -->
+
+    <section id="title-section" class="title-section">
+        <img src="pic/Logos/people.png" alt="Profile Icon" class="num-img-placeholder">
+        <h2>Account</h2>
+        <div class="numbers-subtitle">MANAGE YOUR ACCOUNT &amp; ORDER TRACKING.</div>
+    </section>
+
+    <main class="container">
+        <div class="profile-page-wrap">
+
+            <!-- 1. Profile Info Section -->
+            <section class="profile-section">
+                <h3 class="profile-section-heading">Profile</h3>
+                <div class="profile-info-card">
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Username</span>
+                        <span class="profile-info-value" id="profileUsername">jmes_tcg</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Email</span>
+                        <span class="profile-info-value" id="profileEmail">sutikan1633.ss@gmail.com</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Phone</span>
+                        <span class="profile-info-value" id="profilePhone">09X-XXX-XXXX</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-label">Contact</span>
+                        <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank" class="profile-info-link"
+                            id="profileContact">https://www.instagram.com/jmesjmesjmes/</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Address (Required) Form Section -->
+            <section class="profile-section">
+                <h3 class="profile-section-heading">Address (Required)</h3>
+                <form id="addressForm" class="address-form" onsubmit="handleAddressSubmit(event)">
+                    <input type="text" id="addrDisplayName" class="address-input"
+                        placeholder="Name (Recommended: Real Name)" required />
+
+                    <input type="tel" id="addrPhone" class="address-input" placeholder="Phone Number" required />
+
+                    <textarea id="addrDetail" class="address-textarea" placeholder="House No., Soi, Road, Village"
+                        required></textarea>
+
+                    <div class="address-row-2">
+                        <input type="text" id="addrDistrict" class="address-input" placeholder="District / Area"
+                            required />
+                        <input type="text" id="addrProvince" class="address-input" placeholder="Province" required />
+                    </div>
+
+                    <input type="text" id="addrZipcode" class="address-input" placeholder="5-Digit Postal Code"
+                        maxlength="5" pattern="[0-9]{5}" required />
+
+                    <button type="submit" class="btn-save-address">Save Adress</button>
+                </form>
+            </section>
+
+            <!-- 3. Order History Section -->
+            <section class="profile-section">
+                <h3 class="profile-section-heading">Order History (3)</h3>
+
+                <div class="order-history-list">
+                    <!-- Order 1: In transit (กด Tracking ได้) -->
+                    <article class="order-history-card">
+                        <img src="pic/cards/card2.png" alt="Jinx (Korean Promo)" class="order-card-thumb">
+                        <div class="order-card-info">
+                            <h4 class="order-card-title">Jinx (Korean Promo)</h4>
+                            <p class="order-card-status">Stats : <span class="status-text-transit">In transit</span></p>
+                        </div>
+                        <a href="https://track.thailandpost.co.th/?trackNumber=TH0123456789A" target="_blank"
+                            rel="noopener noreferrer" class="btn-order-tracking">TRACK</a>
+                    </article>
+
+                    <!-- Order 2: Preparing (สีเทา กดไม่ได้) -->
+                    <article class="order-history-card">
+                        <img src="pic/cards/card1.png" alt="Vayne - Hunter" class="order-card-thumb">
+                        <div class="order-card-info">
+                            <h4 class="order-card-title">Vayne - Hunter</h4>
+                            <p class="order-card-status">Stats : <span class="status-text-preparing">Preparing</span>
+                            </p>
+                        </div>
+                        <button type="button" class="btn-order-tracking is-disabled" disabled>PREPARE</button>
+                    </article>
+
+                    <!-- Order 3: In transit (กด Tracking ได้) -->
+                    <article class="order-history-card">
+                        <img src="pic/cards/card3.png" alt="Immortal Phoenix" class="order-card-thumb">
+                        <div class="order-card-info">
+                            <h4 class="order-card-title">Immortal Phoenix</h4>
+                            <p class="order-card-status">Stats : <span class="status-text-transit">In transit</span></p>
+                        </div>
+                        <a href="https://track.thailandpost.co.th/?trackNumber=TH9876543210B" target="_blank"
+                            rel="noopener noreferrer" class="btn-order-tracking">TRACK</a>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Popup บันทึกข้อมูลจัดส่งสำเร็จ (ใช้ UI เดียวกับหน้า support.html) -->
+    <div id="addressSuccessModal" class="modal-backdrop" onclick="closeAddressModal(event)">
+        <div class="support-popup-box">
+            <button type="button" class="support-popup-close" onclick="closeAddressModalDirect()"
+                aria-label="Close">&times;</button>
+            <img src="pic/Logos/package.png" alt="Saved Icon" class="support-popup-icon">
+            <h2 class="support-popup-title">SAVED</h2>
+            <p class="support-popup-subtitle">ADDRESS HAS BEEN SAVED.</p>
+            <button type="button" class="btn-support-popup-ok" onclick="closeAddressModalDirect()">OK</button>
+        </div>
+    </div>
+
+    <!-- //Footer Part -->
+
+    <footer id="footer-section">
+
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png"
+                        class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png"
+                        class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png"
+                        class="contact-img"></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="#">Contact Us</a>
+                <span>|</span>
+                <a href="#">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+
+    </footer>
+
+    <script>
+        function handleAddressSubmit(event) {
+            event.preventDefault();
+
+            const phoneVal = document.getElementById('addrPhone').value.trim();
+            if (phoneVal) {
+                document.getElementById('profilePhone').textContent = phoneVal;
+            }
+
+            document.getElementById('addressSuccessModal').classList.add('open');
+        }
+
+        function closeAddressModalDirect() {
+            const modal = document.getElementById('addressSuccessModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function closeAddressModal(e) {
+            if (e && e.target && e.target.id === 'addressSuccessModal') {
+                closeAddressModalDirect();
+            }
+        }
+    </script>
+</body>
+
+</html>

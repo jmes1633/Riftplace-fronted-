@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support | Riftplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- //Header Part -->
+
+    <header>
+        <div class="logo-container">
+            <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="trade.html">Trade</a></li>
+                <li><a href="support.html" class="active">Support</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="contact-lang">
+                <a href="#footer-section" id="contactUsBtn" style="color: #ffffff; text-decoration: none;">Contact
+                    Us</a> |
+                <span>EN</span>
+            </div>
+            <a href="profile.html" class="cygames-id-btn">Profile</a>
+        </div>
+    </header>
+
+    <!-- Support Banner (ใช้ Layout เดียวกับ Trade Banner) -->
+    <section class="sup-banner">
+        <div class="sup-banner-overlay">
+        </div>
+    </section>
+
+    <section id="title-section" class="title-section">
+        <img src="pic/Logos/support.png" alt="Support Icon" class="num-img-placeholder">
+        <h2>Support</h2>
+        <div class="numbers-subtitle">REPORT AN ISSUE OR CONTACT OUR TEAM.</div>
+    </section>
+
+    <main class="container">
+        <!-- Support Message Card -->
+        <section class="support-card-wrap">
+            <form id="supportForm" class="support-card" onsubmit="handleSupportSubmit(event)">
+                <textarea id="supportMessageInput" class="support-textarea" placeholder="How we can help you...?"
+                    required></textarea>
+                <div class="support-card-footer">
+                    <button type="submit" class="btn-support-send">Send</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Popup ยืนยันการส่งข้อความ -->
+    <div id="supportSuccessModal" class="modal-backdrop" onclick="closeSupportModal(event)">
+        <div class="support-popup-box">
+            <button type="button" class="support-popup-close" onclick="closeSupportModalDirect()"
+                aria-label="Close">&times;</button>
+            <img src="pic/Logos/Sent.png" alt="Support Icon" class="support-popup-icon">
+            <h2 class="support-popup-title">SENT</h2>
+            <p class="support-popup-subtitle">Message has been sent.</p>
+            <button type="button" class="btn-support-popup-ok" onclick="closeSupportModalDirect()">OK</button>
+        </div>
+    </div>
+
+    <!-- //Footer Part -->
+
+    <footer id="footer-section">
+
+        <div class="footer-top">
+            <div class="logo-container">
+                <img src="pic/Logos/Rift3.png" alt="Logo" class="logo-img">
+            </div>
+            <div class="footer-socials">
+                <span>Follow @Riftplace_TCG</span>
+                <a href="https://x.com/Jmes_sss" target="_blank"><img src="pic/Logos/X.png" class="contact-img"></a>
+                <a href="https://www.facebook.com/sutikan.jan/" target="_blank"><img src="pic/Logos/fb.png"
+                        class="contact-img"></a>
+                <a href="https://www.instagram.com/jmesjmesjmes/" target="_blank"><img src="pic/Logos/ig.png"
+                        class="contact-img"></a>
+                <a href="https://www.youtube.com/@jmes1419" target="_blank"><img src="pic/Logos/yt.png"
+                        class="contact-img"></a>
+            </div>
+        </div>
+
+        <div class="footer-bottom-row">
+            <div class="footer-links">
+                <a href="#">Contact Us</a>
+                <span>|</span>
+                <a href="#">About This Site</a>
+                <span>|</span>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div>&copy; Riftplace TCG, Inc. All rights reserved.</div>
+        </div>
+
+    </footer>
+
+    <script>
+        function handleSupportSubmit(event) {
+            event.preventDefault();
+
+            const messageInput = document.getElementById('supportMessageInput');
+            if (!messageInput.value.trim()) return;
+
+            document.getElementById('supportSuccessModal').classList.add('open');
+            document.getElementById('supportForm').reset();
+        }
+
+        function closeSupportModalDirect() {
+            const modal = document.getElementById('supportSuccessModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function closeSupportModal(e) {
+            if (e && e.target && e.target.id === 'supportSuccessModal') {
+                closeSupportModalDirect();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -175,6 +175,32 @@ nav ul li a.active {
 
 /* Marketplace Top Banner */
 
+.profile-banner {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: #1e293b url('pic/banner_.png') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.sup-banner {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: #1e293b url('pic/banner6.png') no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.sup-banner-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.05) 60%);
+}
 
 .trade-banner {
     position: relative;
@@ -184,7 +210,7 @@ nav ul li a.active {
     overflow: hidden;
 }
 
-.tradee-banner-overlay {
+.trade-banner-overlay {
     position: relative;
     z-index: 2;
     width: 100%;
@@ -1366,5 +1392,439 @@ footer {
 @media (max-width: 640px) {
     .form-row-3 {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Support Page Card */
+
+.support-card-wrap {
+    max-width: 550px;
+    margin: 10px auto 40px;
+}
+
+.support-card {
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 36px 40px 28px;
+    box-shadow: 0 12px 15px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+}
+
+.support-textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 170px;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #0f172a;
+    background: transparent;
+    line-height: 1.6;
+}
+
+.support-textarea::placeholder {
+    color: #7c7c7c;
+}
+
+.support-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.btn-support-send {
+    min-width: 120px;
+    height: 44px;
+    padding: 0 28px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-support-send:hover {
+    color: #38bdf8;
+}
+
+.btn-support-send:active {
+    transform: scale(0.98);
+}
+
+.support-modal-text {
+    font-size: 0.92rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* Centered Support Sent Popup */
+
+.support-popup-box {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 290px;
+    min-height: 290px;
+    padding: 44px 32px 38px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.support-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.support-popup-close:hover {
+    color: #0f172a;
+}
+
+.support-popup-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 14px;
+}
+
+.support-popup-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #000000;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.support-popup-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.btn-support-popup-ok {
+    min-width: 110px;
+    height: 40px;
+    padding: 0 24px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-support-popup-ok:hover {
+    color: #38bdf8;
+}
+
+.btn-support-popup-ok:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+    .support-popup-box {
+        padding: 36px 20px 30px;
+        min-height: 240px;
+    }
+
+    .support-popup-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 640px) {
+    .support-card {
+        padding: 24px 20px 20px;
+        min-height: 240px;
+    }
+
+    .support-textarea {
+        font-size: 1rem;
+        min-height: 140px;
+    }
+
+    .btn-support-send {
+        width: 100%;
+    }
+}
+
+/* Profile Page Active Button in Header */
+.cygames-id-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Profile Page Layout */
+.profile-page-wrap {
+    max-width: 720px;
+    margin: 10px auto 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profile-section-heading {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #000000;
+}
+
+/* 1. Profile Info Box */
+.profile-info-card {
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profile-info-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+}
+
+.profile-info-label {
+    color: #7c7c7c;
+    font-weight: 500;
+}
+
+.profile-info-value {
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.profile-info-link {
+    color: #0f172a;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.profile-info-link:hover {
+    text-decoration: underline;
+}
+
+/* 2. Address Form */
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.address-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #0f172a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.address-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #0f172a;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.address-input::placeholder,
+.address-textarea::placeholder {
+    color: #9ca3af;
+}
+
+.address-input:focus,
+.address-textarea:focus {
+    outline: none;
+    border-color: #1e293b;
+    box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.08);
+}
+
+.address-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-save-address {
+    width: 100%;
+    height: 46px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-save-address:hover {
+    background-color: #0f172a;
+}
+
+.btn-save-address:active {
+    transform: scale(0.99);
+}
+
+/* 3. Order History Cards */
+.order-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.order-history-card {
+    background-color: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 14px 22px 14px 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.order-card-thumb {
+    width: 148px;
+    height: 92px;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: top center;
+    background-color: #e2e8f0;
+    flex-shrink: 0;
+}
+
+.order-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.order-card-status {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.status-text-transit {
+    color: #475569;
+}
+
+.status-text-preparing {
+    color: #94a3b8;
+}
+
+.btn-order-tracking {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    height: 35px;
+    padding: 0 22px;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-order-tracking:hover:not(.is-disabled) {
+    color: #38bdf8;
+}
+
+.btn-order-tracking.is-disabled,
+.btn-order-tracking:disabled {
+    background-color: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .profile-info-row {
+        grid-template-columns: 100px 1fr;
+    }
+
+    .address-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .order-history-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .order-card-thumb {
+        width: 100%;
+        height: 150px;
+    }
+
+    .btn-order-tracking {
+        width: 100%;
     }
 }
